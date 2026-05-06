@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="fw-black mb-5">SYSTEM OVERVIEW</h1>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="bw-card">
+            <small class="text-muted fw-bold">TOTAL ENROLLMENT</small>
+            <h2 class="display-4 fw-bold mt-2">{{ s_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bw-card">
+            <small class="text-muted fw-bold">ACTIVE FACULTY</small>
+            <h2 class="display-4 fw-bold mt-2">{{ t_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bw-card">
+            <small class="text-muted fw-bold">MONTHLY REVENUE</small>
+            <h2 class="display-4 fw-bold mt-2">$24.5K</h2>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5 bw-card">
+    <h4 class="fw-bold mb-4">QUICK ADMISSION (GRADE 1-8)</h4>
+    <form action="/admissions" method="POST" class="row g-3">
+        <div class="col-md-6"><input type="text" name="name" class="form-control rounded-0 border-dark" placeholder="STUDENT NAME" required></div>
+        <div class="col-md-4">
+            <select name="grade" class="form-select rounded-0 border-dark" required>
+                <option value="" disabled selected>SELECT CLASS</option>
+                {% for i in range(1, 9) %} <option value="{{i}}">GRADE {{i}}</option> {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-black w-100">ADD</button></div>
+    </form>
+</div>
+{% endblock %}

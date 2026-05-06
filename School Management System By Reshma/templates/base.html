@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Student Admissions</h2>
+        <button class="btn btn-outline-primary" onclick="window.print()">🖨️ Print Registry</button>
+    </div>
+
+    <div class="glass-card mb-5">
+        <h5 class="fw-bold mb-4 text-primary">Enroll New Student</h5>
+        <form action="/admissions" method="POST" class="row g-4">
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Full Name</label>
+                <input type="text" name="name" class="form-control" placeholder="e.g. Abdullah Khan" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Target Grade</label>
+                <select name="grade" class="form-select" required>
+                    <option value="" disabled selected>Choose Class (1-8)</option>
+                    {% for i in range(1, 9) %}
+                    <option value="{{ i }}">Class {{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Parent Contact</label>
+                <input type="text" class="form-control" placeholder="03xx-xxxxxxx">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Confirm</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="glass-card">
+        <h5 class="fw-bold mb-4">Recent Enrollments</h5>
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Roll #</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>#{{ loop.index + 100 }}</td>
+                    <td class="fw-bold">{{ s[1] }}</td>
+                    <td><span class="badge bg-soft-info text-info p-2">Grade {{ s[2] }}</span></td>
+                    <td><span class="text-success">● Verified</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

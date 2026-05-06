@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="fw-bold mb-5">STUDENT ADMISSIONS (1-8)</h1>
+
+<div class="bw-card mb-5">
+    <h5 class="fw-bold mb-4">ENROLL NEW STUDENT</h5>
+    <form method="POST" class="row g-3">
+        <div class="col-md-5">
+            <input type="text" name="name" class="form-control rounded-0 border-dark" placeholder="FULL NAME" required>
+        </div>
+        <div class="col-md-4">
+            <select name="grade" class="form-select rounded-0 border-dark" required>
+                <option value="" disabled selected>SELECT CLASS</option>
+                {% for i in range(1, 9) %}
+                <option value="{{ i }}">GRADE {{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-black w-100">CONFIRM</button>
+        </div>
+    </form>
+</div>
+
+<div class="bw-card">
+    <h5 class="fw-bold mb-4">ENROLLMENT REGISTRY</h5>
+    <table class="table align-middle">
+        <thead>
+            <tr><th>ID</th><th>STUDENT NAME</th><th>GRADE</th><th>STATUS</th></tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>#{{ s['id'] }}</td>
+                <td class="fw-bold">{{ s['name'] }}</td>
+                <td>CLASS {{ s['grade'] }}</td>
+                <td><span class="badge bg-dark rounded-0">ACTIVE</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
